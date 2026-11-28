@@ -23,7 +23,7 @@ FONTS="$HOME/.local/share/fonts"
 MANIFEST="$HOME/.local/share/dotfiles-manifest"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-mkdir -p "$BIN" "$OPT" "$FONTS" "$(dirname "$MANIFEST")" "$HOME/.config" "$HOME/.zsh/cache"
+mkdir -p "$BIN" "$OPT" "$FONTS" "$(dirname "$MANIFEST")" "$HOME/.config" "$HOME/.zsh/cache" "$HOME/.config/clangd"
 touch "$MANIFEST"
 export PATH="$BIN:$PATH"
 INSTALLED=() SKIPPED=() WARNINGS=()
@@ -182,6 +182,9 @@ link_cfg() { # <src> <dest>
 link_cfg "$DOTFILES/nvim"           "$HOME/.config/nvim"
 link_cfg "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
 link_cfg "$DOTFILES/zshrc"          "$HOME/.zshrc"
+link_cfg "$DOTFILES/config.yaml"           "$HOME/.config/clangd/config.yaml"
+link_cfg "$DOTFILES/clang-tidy"          "$HOME/.clang-tidy"
+link_cfg "$DOTFILES/clang-format"          "$HOME/.clang-format"
 
 # ---------- 5. plugins ----------
 clone() { [ -d "$2/.git" ] || git clone -q --depth=1 "$1" "$2"; record "$2"; }

@@ -1,0 +1,24 @@
+# Some of the configs below only work on sufficient higher version 
+# of clangd. See for detailed info: https://clangd.llvm.org/config#compileflags
+CompileFlags:
+  Add: [-std=c++23]
+
+Completion:
+  AllScopes: Yes
+  # ArgumentLists: FullPlaceholders # I might want to try this out when using clangd20+ and see if this suits me
+  ArgumentLists: None 
+  HeaderInsertion: IWYU
+  CodePatterns: All
+
+InlayHints:
+  BlockEnd: true
+  Designators: true
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  DefaultArguments: true
+  TypeNameLimit: 24
+
+Documentation:
+  CommentFormat: Plaintext
+
