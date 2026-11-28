@@ -5,7 +5,7 @@ nvim (0.12+), tmux and zsh setup.
 ## Install on a new machine
 
 ```sh
-git clone https://github.com/<you>/<repo> ~/dotfiles && ~/dotfiles/install.sh
+git clone https://github.com/C21-github/nvim-setup-script.git ~/dotfiles && ~/dotfiles/install.sh
 ```
 
 Then:
